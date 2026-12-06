@@ -1,0 +1,15 @@
+package com.kb.home;
+
+/** Where the weather, the sun and moon times and the clock are for. Not in git: copied from Place.java.example. */
+final class Place {
+    /** Shown under the temperature. */
+    static final String NAME = "London";
+    /** As wttr.in takes it in its address: words joined by +. */
+    static final String QUERY = "London";
+    static final String LATITUDE = "51.5074", LONGITUDE = "-0.1278";
+    /** A tz database name. */
+    static final String ZONE = "Europe/London";
+
+    private Place() {
+    }
+}

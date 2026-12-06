@@ -1,0 +1,17 @@
+# Build output
+build/
+*/build/
+*.apk
+*.idsig
+
+# Signing key: stays on the build machine. build.sh creates one if it is missing,
+# but updates only install over an app signed with the same key.
+*.keystore
+
+# Your own place for the weather and clock (see Place.java.example)
+src/com/kb/home/Place.java
+
+# Screen recordings
+*.mp4
+
+.DS_Store
