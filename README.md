@@ -36,7 +36,17 @@ adb shell settings put secure accessibility_enabled 1
 - `nflx/`, `yttv/` small shortcut apps
 - `mirror.sh` switches the projector's Miracast receiver on or off
 
-The AirPlay receiver lives in a separate folder (`airplay-rx`) and is not in this repository.
+- `airplay/` the AirPlay receiver app (screen mirroring with sound)
+
+## AirPlay receiver
+
+```
+cd airplay && ./gradlew :app:assembleDebug
+```
+
+Needs JDK 17. It is signed with the launcher's key, so build the launcher once first. The AirPlay protocol code
+under `airplay/app/src/main/java/com/github/serezhka` is from Sergei Fedorov's java-airplay-lib and
+java-airplay-server (MIT, licence in `licenses/`), with fixes for Android 11 and for audio packet loss.
 
 ## Fonts and marks
 

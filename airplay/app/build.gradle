@@ -1,0 +1,43 @@
+plugins { id("com.android.application") }
+
+android {
+    namespace = "com.kb.airplay"
+    compileSdk = 36
+    defaultConfig {
+        applicationId = "com.kb.airplay"
+        minSdk = 26
+        targetSdk = 33
+        versionCode = 1
+        versionName = "1.0"
+    }
+    signingConfigs {
+        home {
+            storeFile = rootProject.file("../home.keystore") // the launcher's key, one folder up; not tracked
+            storePassword = "homehome"
+            keyAlias = "home"
+            keyPassword = "homehome"
+        }
+    }
+    buildTypes {
+        debug { signingConfig = signingConfigs.home }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    packaging {
+        resources { excludes += ["META-INF/INDEX.LIST", "META-INF/io.netty.versions.properties", "META-INF/native-image/**", "META-INF/LICENSE*", "META-INF/NOTICE*"] }
+    }
+    lint { abortOnError = false; checkReleaseBuilds = false }
+}
+
+dependencies {
+    // AirPlay protocol: serezhka/java-airplay-lib + java-airplay-server (MIT), vendored under src/main/java/com/github/serezhka.
+    implementation "io.netty:netty-codec-http:4.1.77.Final"
+    implementation "io.netty:netty-handler:4.1.77.Final"
+    implementation "net.i2p.crypto:eddsa:0.3.0"
+    implementation "org.whispersystems:curve25519-java:0.5.0"
+    implementation "com.googlecode.plist:dd-plist:1.23"
+    implementation "org.slf4j:slf4j-api:1.7.36"
+    implementation "org.slf4j:slf4j-android:1.7.36"
+}

@@ -35,7 +35,7 @@ AIR = f"""<svg width="146" height="102" viewBox="0 0 146 102">
 PAGES = {
     "plug": (f"{PORT}<div>{LABEL}</div>", "../res/drawable-nodpi/plug_banner.png"),
     # Solid: every tile has its own background.
-    "airplay": (f'<div style="position:fixed;inset:0;background:#123B2E"></div><div style="position:relative;display:flex;align-items:center;gap:22px">{AIR}<div>AirPlay</div></div>', "../../airplay-rx/app/src/main/res/drawable-nodpi/banner.png"),
+    "airplay": (f'<div style="position:fixed;inset:0;background:#123B2E"></div><div style="position:relative;display:flex;align-items:center;gap:22px">{AIR}<div>AirPlay</div></div>', "../airplay/app/src/main/res/drawable-nodpi/banner.png"),
     # Official wordmarks from Wikimedia Commons; in their brand colours (Prime Video in its lighter UI blue, which reads on dark glass).
     "netflix": ('<img src="netflix-red.svg" style="width:372px">', "../res/drawable-nodpi/netflix_banner.png"),
     "prime": ('<img src="prime-blue.svg" style="width:356px">', "../res/drawable-nodpi/prime_banner.png"),

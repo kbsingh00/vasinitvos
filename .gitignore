@@ -4,6 +4,11 @@ build/
 *.apk
 *.idsig
 
+# AirPlay receiver: Gradle output, machine settings, and the upstream clones its vendored code was copied from
+airplay/.gradle/
+airplay/local.properties
+airplay/vendor/
+
 # Signing key: stays on the build machine. build.sh creates one if it is missing,
 # but updates only install over an app signed with the same key.
 *.keystore
